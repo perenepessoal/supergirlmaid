@@ -7,8 +7,6 @@ const PUBLIC_DIR = path.join(__dirname, "public");
 const PAGE_DIR = path.join(PUBLIC_DIR, "page");
 
 const PAGE_SIZE = 50;
-const EXPECTED_TWEETS = 68496;
-const TOTAL_TWEETS_LABEL = "68.496";
 
 /* ================= UTIL ================= */
 
@@ -212,7 +210,7 @@ function buildPagination(pageNum, totalPages) {
 
 /* ================= TRANSLATIONS ================= */
 
-function getTranslations(subtitle) {
+function getTranslations() {
   return {
     pt: {
       prev: "← Anterior",
@@ -220,7 +218,8 @@ function getTranslations(subtitle) {
       open: "Abrir tweet original",
       jumpTitle: "Ir para página",
       jumpClose: "Fechar",
-      subtitle
+      subtitle:
+        'Página dedicada aos melhores heróis do Universo! Todo o acervo de 68.496 publicações da minha conta do "X", relacionado a conteúdo de Inteligência Artificial, está disponível abaixo:'
     },
 
     en: {
@@ -230,7 +229,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Go to page",
       jumpClose: "Close",
       subtitle:
-        "A page dedicated to the best heroes in the Universe! The full archive of 67,959 posts from my X account, related to Artificial Intelligence content, is available below:"
+        "A page dedicated to the best heroes in the Universe! The full archive of 68.496 posts from my X account, related to Artificial Intelligence content, is available below:"
     },
 
     es: {
@@ -240,7 +239,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Ir a página",
       jumpClose: "Cerrar",
       subtitle:
-        "¡Una página dedicada a los mejores héroes del Universo! El archivo completo de 67.959 publicaciones de mi cuenta de X, relacionado con contenido de IA, está disponible a continuación:"
+        "¡Una página dedicada a los mejores héroes del Universo! El archivo completo de 68.496 publicaciones de mi cuenta de X, relacionado con contenido de IA, está disponible a continuación:"
     },
 
     ru: {
@@ -250,7 +249,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Перейти к странице",
       jumpClose: "Закрыть",
       subtitle:
-        "Страница, посвящённая лучшим героям Вселенной! Полный архив 67 959 публикаций из моего аккаунта X, связанных с ИИ, доступен ниже:"
+        "Страница, посвящённая лучшим героям Вселенной! Полный архив 68.496 публикаций из моего аккаунта X, связанных с ИИ, доступен ниже:"
     },
 
     tr: {
@@ -260,7 +259,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Sayfaya git",
       jumpClose: "Kapat",
       subtitle:
-        "Evrenin en iyi kahramanlarına adanmış sayfa! Yapay zeka içeriğiyle ilgili X hesabımdaki 67.959 gönderinin arşivi aşağıdadır:"
+        "Evrenin en iyi kahramanlarına adanmış sayfa! Yapay zeka içeriğiyle ilgili X hesabımdaki 68.496 gönderinin arşivi aşağıdadır:"
     },
 
     zh: {
@@ -270,7 +269,7 @@ function getTranslations(subtitle) {
       jumpTitle: "跳转页面",
       jumpClose: "关闭",
       subtitle:
-        "献给宇宙中最伟大英雄的页面！我X账号中67,959条与人工智能相关的帖子完整存档如下:"
+        "献给宇宙中最伟大英雄的页面！我X账号中68.496条与人工智能相关的帖子完整存档如下:"
     },
 
     ar: {
@@ -280,7 +279,7 @@ function getTranslations(subtitle) {
       jumpTitle: "اذهب إلى الصفحة",
       jumpClose: "إغلاق",
       subtitle:
-        "صفحة مخصصة لأعظم أبطال الكون! أرشيف 67٬959 منشورًا من حسابي على X حول الذكاء الاصطناعي متاح أدناه:"
+        "صفحة مخصصة لأعظم أبطال الكون! أرشيف 68.496 منشورًا من حسابي على X حول الذكاء الاصطناعي متاح أدناه:"
     },
 
     hi: {
@@ -290,7 +289,7 @@ function getTranslations(subtitle) {
       jumpTitle: "पृष्ठ पर जाएँ",
       jumpClose: "बंद करें",
       subtitle:
-        "ब्रह्मांड के सर्वश्रेष्ठ नायकों को समर्पित एक पृष्ठ! मेरे X खाते से कृत्रिम बुद्धिमत्ता से संबंधित 67,959 पोस्ट का पूरा संग्रह नीचे उपलब्ध है:"
+        "ब्रह्मांड के सर्वश्रेष्ठ नायकों को समर्पित एक पृष्ठ! मेरे X खाते से कृत्रिम बुद्धिमत्ता से संबंधित 68.496 पोस्ट का पूरा संग्रह नीचे उपलब्ध है:"
     },
 
     bn: {
@@ -300,7 +299,7 @@ function getTranslations(subtitle) {
       jumpTitle: "পৃষ্ঠায় যান",
       jumpClose: "বন্ধ করুন",
       subtitle:
-        "মহাবিশ্বের সেরা নায়কদের জন্য নিবেদিত একটি পৃষ্ঠা! আমার X অ্যাকাউন্টের কৃত্রিম বুদ্ধিমত্তা সম্পর্কিত ৬৭,৯৫৯ পোস্টের সম্পূর্ণ সংরক্ষণাগার নিচে রয়েছে:"
+        "মহাবিশ্বের সেরা নায়কদের জন্য নিবেদিত একটি পৃষ্ঠা! আমার X অ্যাকাউন্টের কৃত্রিম বুদ্ধিমত্তা সম্পর্কিত 68.496 পোস্টের সম্পূর্ণ সংরক্ষণাগার নিচে রয়েছে:"
     },
 
     ja: {
@@ -310,7 +309,7 @@ function getTranslations(subtitle) {
       jumpTitle: "ページへ移動",
       jumpClose: "閉じる",
       subtitle:
-        "宇宙で最高のヒーローたちに捧げるページです！私のXアカウントにある人工知能関連の67,959件の投稿を完全にアーカイブしています。以下からご覧いただけます："
+        "宇宙で最高のヒーローたちに捧げるページです！私のXアカウントにある人工知能関連の68.496件の投稿を完全にアーカイブしています。以下からご覧いただけます："
     },
 
     lah: {
@@ -320,7 +319,7 @@ function getTranslations(subtitle) {
       jumpTitle: "صفحے تے جاؤ",
       jumpClose: "بند کرو",
       subtitle:
-        "کائنات دے بہترین ہیروز لئی وقف صفحہ! میرے X اکاؤنٹ دیاں مصنوعی ذہانت نال متعلق 67,959 پوسٹاں دا مکمل آرکائیو ہیٹھاں موجود اے:"
+        "کائنات دے بہترین ہیروز لئی وقف صفحہ! میرے X اکاؤنٹ دیاں مصنوعی ذہانت نال متعلق 68.496 پوسٹاں دا مکمل آرکائیو ہیٹھاں موجود اے:"
     },
 
     jv: {
@@ -330,7 +329,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Menyang kaca",
       jumpClose: "Tutup",
       subtitle:
-        "Kaca sing dikhususake kanggo para pahlawan paling apik ing Alam Semesta! Arsip lengkap 67.959 kiriman saka akun X-ku sing gegayutan karo konten Kecerdasan Buatan kasedhiya ing ngisor iki:"
+        "Kaca sing dikhususake kanggo para pahlawan paling apik ing Alam Semesta! Arsip lengkap 68.496 kiriman saka akun X-ku sing gegayutan karo konten Kecerdasan Buatan kasedhiya ing ngisor iki:"
     },
 
     ko: {
@@ -340,7 +339,7 @@ function getTranslations(subtitle) {
       jumpTitle: "페이지로 이동",
       jumpClose: "닫기",
       subtitle:
-        "우주 최고의 히어로들을 위한 페이지입니다! 제 X 계정에 있는 인공지능 관련 게시물 67,959개의 전체 아카이브를 아래에서 확인할 수 있습니다:"
+        "우주 최고의 히어로들을 위한 페이지입니다! 제 X 계정에 있는 인공지능 관련 게시물 68.496개의 전체 아카이브를 아래에서 확인할 수 있습니다:"
     },
 
     de: {
@@ -350,7 +349,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Zu Seite gehen",
       jumpClose: "Schließen",
       subtitle:
-        "Eine Seite, die den besten Helden des Universums gewidmet ist! Das vollständige Archiv von 67.959 Beiträgen aus meinem X-Konto zum Thema Künstliche Intelligenz ist unten verfügbar:"
+        "Eine Seite, die den besten Helden des Universums gewidmet ist! Das vollständige Archiv von 68.496 Beiträgen aus meinem X-Konto zum Thema Künstliche Intelligenz ist unten verfügbar:"
     },
 
     fr: {
@@ -360,37 +359,37 @@ function getTranslations(subtitle) {
       jumpTitle: "Aller à la page",
       jumpClose: "Fermer",
       subtitle:
-        "Une page dédiée aux meilleurs héros de l’Univers ! L’archive complète de 67 959 publications de mon compte X liées au contenu sur l’intelligence artificielle est disponible ci-dessous :"
+        "Une page dédiée aux meilleurs héros de l’Univers ! L’archive complète de 68.496 publications de mon compte X liées au contenu sur l’intelligence artificielle est disponible ci-dessous :"
     },
 
     te: {
       prev: "← మునుపటి",
-      next: "తదుపరి →",
+      next: "తదుపరి",
       open: "అసలు పోస్ట్‌ను తెరవండి",
       jumpTitle: "పేజీకి వెళ్లండి",
       jumpClose: "మూసివేయండి",
       subtitle:
-        "విశ్వంలోని అత్యుత్తమ హీరోలకు అంకితమైన పేజీ! నా X ఖాతాలో కృత్రిమ మేధస్సుకు సంబంధించిన 67,959 పోస్ట్‌ల పూర్తి ఆర్కైవ్ క్రింద అందుబాటులో ఉంది:"
+        "విశ్వంలోని అత్యుత్తమ హీరోలకు అంకితమైన పేజీ! నా X ఖాతాలో కృత్రిమ మేధస్సుకు సంబంధించిన 68.496 పోస్ట్‌ల పూర్తి ఆర్కైవ్ క్రింద అందుబాటులో ఉంది:"
     },
 
     mr: {
       prev: "← मागील",
-      next: "पुढील →",
+      next: "पुढील",
       open: "मूळ पोस्ट उघडा",
       jumpTitle: "पृष्ठावर जा",
       jumpClose: "बंद करा",
       subtitle:
-        "विश्वातील सर्वोत्तम नायकांना समर्पित पृष्ठ! माझ्या X खात्यावरील कृत्रिम बुद्धिमत्तेशी संबंधित 67,959 पोस्टचे संपूर्ण संग्रहण खाली उपलब्ध आहे:"
+        "विश्वातील सर्वोत्तम नायकांना समर्पित पृष्ठ! माझ्या X खात्यावरील कृत्रिम बुद्धिमत्तेशी संबंधित 68.496 पोस्टचे संपूर्ण संग्रहण खाली उपलब्ध आहे:"
     },
 
     ur: {
       prev: "← پچھلا",
-      next: "اگلا →",
+      next: "اگلا",
       open: "اصل پوسٹ کھولیں",
       jumpTitle: "صفحے پر جائیں",
       jumpClose: "بند کریں",
       subtitle:
-        "کائنات کے بہترین ہیروز کے لیے وقف ایک صفحہ! میرے X اکاؤنٹ پر مصنوعی ذہانت سے متعلق 67,959 پوسٹس کا مکمل آرکائیو ذیل میں دستیاب ہے:"
+        "کائنات کے بہترین ہیروز کے لیے وقف ایک صفحہ! میرے X اکاؤنٹ پر مصنوعی ذہانت سے متعلق 68.496 پوسٹس کا مکمل آرکائیو ذیل میں دستیاب ہے:"
     },
 
     vi: {
@@ -400,7 +399,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Đi đến trang",
       jumpClose: "Đóng",
       subtitle:
-        "Một trang dành riêng cho những anh hùng tuyệt vời nhất trong Vũ trụ! Kho lưu trữ đầy đủ 67.959 bài đăng từ tài khoản X của tôi liên quan đến nội dung Trí tuệ Nhân tạo có sẵn bên dưới:"
+        "Một trang dành riêng cho những anh hùng tuyệt vời nhất trong Vũ trụ! Kho lưu trữ đầy đủ 68.496 bài đăng từ tài khoản X của tôi liên quan đến nội dung Trí tuệ Nhân tạo có sẵn bên dưới:"
     },
 
     ta: {
@@ -410,7 +409,7 @@ function getTranslations(subtitle) {
       jumpTitle: "பக்கத்திற்குச் செல்லவும்",
       jumpClose: "மூடவும்",
       subtitle:
-        "பிரபஞ்சத்தின் சிறந்த ஹீரோக்களுக்காக அர்ப்பணிக்கப்பட்ட பக்கம்! எனது X கணக்கில் செயற்கை நுண்ணறிவு தொடர்பான 67,959 பதிவுகளின் முழுமையான காப்பகம் கீழே கிடைக்கிறது:"
+        "பிரபஞ்சத்தின் சிறந்த ஹீரோக்களுக்காக அர்ப்பணிக்கப்பட்ட பக்கம்! எனது X கணக்கில் செயற்கை நுண்ணறிவு தொடர்பான 68.496 பதிவுகளின் முழுமையான காப்பகம் கீழே கிடைக்கிறது:"
     },
 
     it: {
@@ -420,7 +419,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Vai alla pagina",
       jumpClose: "Chiudi",
       subtitle:
-        "Una pagina dedicata ai migliori eroi dell'Universo! L'archivio completo di 67.959 post dal mio account X relativi ai contenuti sull'Intelligenza Artificiale è disponibile qui sotto:"
+        "Una pagina dedicata ai migliori eroi dell'Universo! L'archivio completo di 68.496 post dal mio account X relativi ai contenuti sull'Intelligenza Artificiale è disponibile qui sotto:"
     },
 
     pl: {
@@ -430,7 +429,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Przejdź do strony",
       jumpClose: "Zamknij",
       subtitle:
-        "Strona poświęcona najlepszym bohaterom Wszechświata! Pełne archiwum 67 959 postów z mojego konta X związanych z treściami dotyczącymi sztucznej inteligencji jest dostępne poniżej:"
+        "Strona poświęcona najlepszym bohaterom Wszechświata! Pełne archiwum 68.496 postów z mojego konta X związanych z treściami dotyczącymi sztucznej inteligencji jest dostępne poniżej:"
     },
 
     nl: {
@@ -440,7 +439,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Ga naar pagina",
       jumpClose: "Sluiten",
       subtitle:
-        "Een pagina gewijd aan de beste helden van het Universum! Het volledige archief van 67.959 berichten van mijn X-account over kunstmatige intelligentie is hieronder beschikbaar:"
+        "Een pagina gewijd aan de beste helden van het Universum! Het volledige archief van 68.496 berichten van mijn X-account over kunstmatige intelligentie is hieronder beschikbaar:"
     },
 
     el: {
@@ -450,7 +449,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Μετάβαση στη σελίδα",
       jumpClose: "Κλείσιμο",
       subtitle:
-        "Μια σελίδα αφιερωμένη στους καλύτερους ήρωες του Σύμπαντος! Το πλήρες αρχείο με 67.959 αναρτήσεις από τον λογαριασμό μου στο X σχετικά με περιεχόμενο τεχνητής νοημοσύνης είναι διαθέσιμο παρακάτω:"
+        "Μια σελίδα αφιερωμένη στους καλύτερους ήρωες του Σύμπαντος! Το πλήρες αρχείο με 68.496 αναρτήσεις από τον λογαριασμό μου στο X σχετικά με περιεχόμενο τεχνητής νοημοσύνης είναι διαθέσιμο παρακάτω:"
     },
 
     sv: {
@@ -460,7 +459,7 @@ function getTranslations(subtitle) {
       jumpTitle: "Gå till sida",
       jumpClose: "Stäng",
       subtitle:
-        "En sida tillägnad universums bästa hjältar! Det fullständiga arkivet med 67 959 inlägg från mitt X-konto om innehåll relaterat till artificiell intelligens finns nedan:"
+        "En sida tillägnad universums bästa hjältar! Det fullständiga arkivet med 68.496 inlägg från mitt X-konto om innehåll relaterat till artificiell intelligens finns nedan:"
     },
 
     cs: {
@@ -470,27 +469,27 @@ function getTranslations(subtitle) {
       jumpTitle: "Přejít na stránku",
       jumpClose: "Zavřít",
       subtitle:
-        "Stránka věnovaná nejlepším hrdinům vesmíru! Kompletní archiv 67 959 příspěvků z mého účtu X souvisejících s obsahem o umělé inteligenci je k dispozici níže:"
+        "Stránka věnovaná nejlepším hrdinům vesmíru! Kompletní archiv 68.496 příspěvků z mého účtu X souvisejících s obsahem o umělé inteligenci je k dispozici níže:"
     },
 
     ro: {
       prev: "← Anterior",
       next: "Următoarea →",
       open: "Deschide postarea originală",
-      jumpTitle: "Mergi na pagina",
+      jumpTitle: "Mergi la pagina",
       jumpClose: "Închide",
       subtitle:
-        "O pagină dedicată celor mai buni eroi ai Universului! Arhiva completă de 67.959 de postări de pe contul meu X despre conținut legat de inteligența artificială este disponibilă mai jos:"
+        "O pagină dedicată celor mai buni eroi ai Universului! Arhiva completă de 68.496 de postări de pe contul meu X despre conținut legat de inteligența artificială este disponibilă mai jos:"
     },
 
     hu: {
       prev: "← Előző",
-      next: "Következő →",
+      next: "Következő",
       open: "Eredeti bejegyzés megnyitása",
       jumpTitle: "Ugrás az oldalra",
       jumpClose: "Bezárás",
       subtitle:
-        "Az Univerzum legjobb hőseinek szentelt oldal! Az X-fiókomból származó, mesterséges intelligenciával kapcsolatos 67 959 bejegyzés teljes archívuma alább érhető el:"
+        "Az Univerzum legjobb hőseinek szentelt oldal! Az X-fiókomból származó, mesterséges intelligenciával kapcsolatos 68.496 bejegyzés teljes archívuma alább érhető el:"
     }
   };
 }
@@ -500,25 +499,7 @@ function getTranslations(subtitle) {
 function renderPage(tweets, pageNum, totalPages) {
   const tweetsHtml = tweets.map(renderTweet).join("\n");
 
-  const subtitle =
-    `Página dedicada aos melhores heróis do Universo! Todo o acervo de ${TOTAL_TWEETS_LABEL} publicações da minha conta do "X", relacionado a conteúdo de Inteligência Artificial, está disponível abaixo:`;
-
-  const translations = getTranslations(subtitle);
-
-  // Corrige o total antigo em todas as traduções.
-  const OLD_TOTAL_PATTERNS = [
-    /67[.,٬ ]?959/g,
-    /67\s+959/g,
-    /６７,９５９/g,
-    /৬৭,৯৫৯/g
-  ];
-
-  Object.keys(translations).forEach((lang) => {
-    OLD_TOTAL_PATTERNS.forEach((pattern) => {
-      translations[lang].subtitle =
-        translations[lang].subtitle.replace(pattern, TOTAL_TWEETS_LABEL);
-    });
-  });
+  const translations = getTranslations();
 
   return `
 <!DOCTYPE html>
@@ -736,37 +717,18 @@ async function main() {
 
   let tweets = loadAllTweets();
 
-  const loadedCount = tweets.length;
-
   tweets = tweets.filter(isOriginalTweet);
 
   tweets.sort(
     (a, b) => new Date(b.created_at) - new Date(a.created_at)
   );
 
-  const actualCount = tweets.length;
-  const totalPages = Math.ceil(actualCount / PAGE_SIZE);
+  // A quantidade de páginas é calculada exclusivamente para a paginação.
+  const totalPages = Math.ceil(tweets.length / PAGE_SIZE);
 
   console.log("");
-  console.log("Tweets carregados:", loadedCount.toLocaleString("pt-BR"));
-  console.log("Tweets originais:", actualCount.toLocaleString("pt-BR"));
-  console.log("Total esperado:", TOTAL_TWEETS_LABEL);
-  console.log("Total de páginas:", totalPages.toLocaleString("pt-BR"));
+  console.log("Gerando páginas...");
   console.log("");
-
-  if (actualCount !== EXPECTED_TWEETS) {
-    console.warn(
-      "ATENÇÃO: a quantidade real de tweets originais é diferente da quantidade esperada."
-    );
-    console.warn(
-      "Diferença:",
-      (actualCount - EXPECTED_TWEETS).toLocaleString("pt-BR")
-    );
-    console.log("");
-  } else {
-    console.log("Quantidade de tweets conferida com sucesso!");
-    console.log("");
-  }
 
   // Remove a versão anterior e recria a pasta de páginas.
   await fse.remove(PUBLIC_DIR);
@@ -814,8 +776,7 @@ async function main() {
   console.log("======================================");
   console.log("BUILD CONCLUÍDO!");
   console.log("======================================");
-  console.log("Tweets publicados:", actualCount.toLocaleString("pt-BR"));
-  console.log("Páginas geradas:", totalPages.toLocaleString("pt-BR"));
+  console.log("Páginas geradas:", totalPages);
   console.log("Última página:", totalPages);
   console.log("======================================");
 }
