@@ -7,6 +7,8 @@ const PUBLIC_DIR = path.join(__dirname, "public");
 const PAGE_DIR = path.join(PUBLIC_DIR, "page");
 
 const PAGE_SIZE = 50;
+const EXPECTED_TWEETS = 68496;
+const TOTAL_TWEETS_LABEL = "68.496";
 
 /* ================= UTIL ================= */
 
@@ -338,7 +340,7 @@ function getTranslations(subtitle) {
       jumpTitle: "페이지로 이동",
       jumpClose: "닫기",
       subtitle:
-        "우주 최고의 영웅들을 위한 페이지입니다! 제 X 계정에 있는 인공지능 관련 게시물 67,959개의 전체 아카이브를 아래에서 확인할 수 있습니다:"
+        "우주 최고의 히어로들을 위한 페이지입니다! 제 X 계정에 있는 인공지능 관련 게시물 67,959개의 전체 아카이브를 아래에서 확인할 수 있습니다:"
     },
 
     de: {
@@ -413,7 +415,7 @@ function getTranslations(subtitle) {
 
     it: {
       prev: "← Precedente",
-      next: "Successivo →",
+      next: "Successivo",
       open: "Apri il post originale",
       jumpTitle: "Vai alla pagina",
       jumpClose: "Chiudi",
@@ -499,9 +501,21 @@ function renderPage(tweets, pageNum, totalPages) {
   const tweetsHtml = tweets.map(renderTweet).join("\n");
 
   const subtitle =
-    'Página dedicada aos melhores heróis do Universo! Todo o acervo de 67.959 publicações da minha conta do "X", relacionado a conteúdo de Inteligência Artificial, está disponível abaixo:';
+    `Página dedicada aos melhores heróis do Universo! Todo o acervo de ${TOTAL_TWEETS_LABEL} publicações da minha conta do "X", relacionado a conteúdo de Inteligência Artificial, está disponível abaixo:`;
 
   const translations = getTranslations(subtitle);
+
+  // Atualiza o número de publicações em todas as traduções.
+  const oldCountPattern =
+    /67[.,٬ ]?959|６７,９５９|৬৭,৯৫৯/g;
+
+  Object.keys(translations).forEach((lang) => {
+    translations[lang].subtitle =
+      translations[lang].subtitle.replace(
+        oldCountPattern,
+        TOTAL_TWEETS_LABEL
+      );
+  });
 
   return `
 <!DOCTYPE html>
@@ -713,7 +727,13 @@ ${buildPagination(pageNum, totalPages)}
 /* ================= MAIN ================= */
 
 async function main() {
+  console.log("======================================");
+  console.log("       SUPERGIRL(MAID) - BUILD");
+  console.log("======================================");
+
   let tweets = loadAllTweets();
+
+  const loadedCount = tweets.length;
 
   tweets = tweets.filter(isOriginalTweet);
 
@@ -721,10 +741,32 @@ async function main() {
     (a,b) => new Date(b.created_at) - new Date(a.created_at)
   );
 
+  const actualCount = tweets.length;
+  const totalPages = Math.ceil(actualCount / PAGE_SIZE);
+
+  console.log("");
+  console.log("Tweets carregados:", loadedCount.toLocaleString("pt-BR"));
+  console.log("Tweets originais:", actualCount.toLocaleString("pt-BR"));
+  console.log("Total esperado:", TOTAL_TWEETS_LABEL);
+  console.log("Total de páginas:", totalPages.toLocaleString("pt-BR"));
+  console.log("");
+
+  if (actualCount !== EXPECTED_TWEETS) {
+    console.warn(
+      "ATENÇÃO: a quantidade real de tweets originais é diferente da quantidade esperada."
+    );
+    console.warn(
+      "Diferença:",
+      (actualCount - EXPECTED_TWEETS).toLocaleString("pt-BR")
+    );
+    console.log("");
+  } else {
+    console.log("Quantidade de tweets conferida com sucesso!");
+    console.log("");
+  }
+
   await fse.remove(PUBLIC_DIR);
   await fse.ensureDir(PAGE_DIR);
-
-  const totalPages = Math.ceil(tweets.length / PAGE_SIZE);
 
   for (let i = 0; i < totalPages; i++) {
     const pageTweets = tweets.slice(
@@ -762,7 +804,17 @@ async function main() {
     "utf8"
   );
 
-  console.log("OK:", totalPages);
+  console.log("======================================");
+  console.log("BUILD CONCLUÍDO!");
+  console.log("======================================");
+  console.log("Tweets publicados:", actualCount.toLocaleString("pt-BR"));
+  console.log("Páginas geradas:", totalPages.toLocaleString("pt-BR"));
+  console.log("Última página:", totalPages);
+  console.log("======================================");
 }
 
-main().catch(console.error);
+main().catch((error) => {
+  console.error("ERRO AO GERAR O SITE:");
+  console.error(error);
+  process.exitCode = 1;
+});
