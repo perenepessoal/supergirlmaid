@@ -477,7 +477,7 @@ function getTranslations(subtitle) {
       prev: "← Anterior",
       next: "Următoarea →",
       open: "Deschide postarea originală",
-      jumpTitle: "Mergi la pagina",
+      jumpTitle: "Mergi na pagina",
       jumpClose: "Închide",
       subtitle:
         "O pagină dedicată celor mai buni eroi ai Universului! Arhiva completă de 67.959 de postări de pe contul meu X despre conținut legat de inteligența artificială este disponibilă mai jos:"
@@ -505,16 +505,19 @@ function renderPage(tweets, pageNum, totalPages) {
 
   const translations = getTranslations(subtitle);
 
-  // Atualiza o número de publicações em todas as traduções.
-  const oldCountPattern =
-    /67[.,٬ ]?959|６７,９５９|৬৭,৯৫৯/g;
+  // Corrige o total antigo em todas as traduções.
+  const OLD_TOTAL_PATTERNS = [
+    /67[.,٬ ]?959/g,
+    /67\s+959/g,
+    /６７,９５９/g,
+    /৬৭,৯৫৯/g
+  ];
 
   Object.keys(translations).forEach((lang) => {
-    translations[lang].subtitle =
-      translations[lang].subtitle.replace(
-        oldCountPattern,
-        TOTAL_TWEETS_LABEL
-      );
+    OLD_TOTAL_PATTERNS.forEach((pattern) => {
+      translations[lang].subtitle =
+        translations[lang].subtitle.replace(pattern, TOTAL_TWEETS_LABEL);
+    });
   });
 
   return `
@@ -738,7 +741,7 @@ async function main() {
   tweets = tweets.filter(isOriginalTweet);
 
   tweets.sort(
-    (a,b) => new Date(b.created_at) - new Date(a.created_at)
+    (a, b) => new Date(b.created_at) - new Date(a.created_at)
   );
 
   const actualCount = tweets.length;
@@ -765,9 +768,11 @@ async function main() {
     console.log("");
   }
 
+  // Remove a versão anterior e recria a pasta de páginas.
   await fse.remove(PUBLIC_DIR);
   await fse.ensureDir(PAGE_DIR);
 
+  // Gera individualmente todas as páginas de tweets.
   for (let i = 0; i < totalPages; i++) {
     const pageTweets = tweets.slice(
       i * PAGE_SIZE,
@@ -787,18 +792,20 @@ async function main() {
     );
   }
 
+  // Gera o index.html fora do loop, depois de criar todas as páginas.
   fs.writeFileSync(
     path.join(PUBLIC_DIR, "index.html"),
     `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=/page/1.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=page/1.html">
 <title>Supergirl(MAID)</title>
 </head>
 <body>
 <p>Redirecionando para a página inicial...</p>
-<p><a href="/page/1.html">Clique aqui se o redirecionamento não ocorrer.</a></p>
+<p><a href="page/1.html">Clique aqui se o redirecionamento não ocorrer.</a></p>
 </body>
 </html>`,
     "utf8"
